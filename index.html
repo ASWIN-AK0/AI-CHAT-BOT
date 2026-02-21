@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Bot - AI Legal Support</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <section id="landing-page" class="page active">
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="logo">
+                    <span class="logo-icon">⚖️</span>
+                    <span class="logo-text">Justice Bot</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="scrollToFeatures()">Features</a>
+                    <a href="#" onclick="goToLogin()">Login</a>
+                    <button class="cta-btn" onclick="goToLogin()">Get Started</button>
+                </div>
+                <div class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>AI Justice Support Bot</h1>
+                <p>Simple legal guidance instantly at your fingertips</p>
+                <p class="hero-subtitle">Your AI legal assistant for simple and accessible justice guidance.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="goToLogin()">Get Started</button>
+                    <button class="btn btn-secondary" onclick="tryDemo()">Try Demo</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <div class="card-icon">🤖</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2>Why Choose Justice Bot?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Evidence Recommendation</h3>
+                    <p>Smart AI analyzes your case and recommends required documents and evidence</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Case Tracker</h3>
+                    <p>Monitor your legal case progress from FIR to judgment in real-time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Voice Support</h3>
+                    <p>Describe your legal issue using voice for quick analysis</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Offline Mode</h3>
+                    <p>Access legal guidance templates and resources offline</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Analysis</h3>
+                    <p>Get AI-powered legal analysis in seconds, not days</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your legal information is encrypted and kept confidential</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 Justice Bot. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </footer>
+    </section>
+
+    <!-- Login/Signup Page -->
+    <section id="auth-page" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <div class="auth-logo">
+                    <span>⚖️</span>
+                    <h2>Justice Bot</h2>
+                </div>
+
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form active">
+                    <h3>Welcome Back</h3>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="toggleAuthForm()">Sign up</a></p>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="auth-form">
+                    <h3>Create Account</h3>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard-page" class="page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <span>⚖️</span>
+                        <span class="logo-text">Justice Bot</span>
+                    </div>
+                    <button class="sidebar-toggle" onclick="toggleSidebar()">×</button>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="switchDashboardTab('home')">
+                        <span class="nav-icon">🏠</span>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchDashboardTab('query')">
+                        <span class="nav-icon">📝</span>
+                        <span>New Legal Query</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchDashboardTab('tracker')">
+                        <span class="nav-icon">📊</span>
+                        <span>Case Tracker</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchDashboardTab('reports')">
+                        <span class="nav-icon">📋</span>
+                        <span>Reports</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchDashboardTab('notifications')">
+                        <span class="nav-icon">🔔</span>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="switchDashboardTab('settings')">
+                        <span class="nav-icon">⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Top Bar -->
+                <div class="top-bar">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search legal queries...">
+                        <button>🔍</button>
+                    </div>
+                    <div class="top-bar-actions">
+                        <button class="notification-btn" onclick="toggleNotifications()">
+                            🔔
+                            <span class="notification-badge">2</span>
+                        </button>
+                        <div class="user-profile" onclick="toggleUserMenu()">
+                            <div class="profile-avatar">JD</div>
+                            <span>John Doe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home Tab -->
+                <div id="home-tab" class="dashboard-tab active">
+                    <div class="welcome-section">
+                        <h1>Welcome back, John Doe! 👋</h1>
+                        <p>Here's your legal assistance overview</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-content">
+                                <h3>15</h3>
+                                <p>Total Queries</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚖️</div>
+                            <div class="stat-content">
+                                <h3>3</h3>
+                                <p>Active Cases</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚠️</div>
+                            <div class="stat-content">
+                                <h3>2</h3>
+                                <p>Pending Alerts</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <h3>8</h3>
+                                <p>Resolved Cases</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-queries">
+                        <h2>Recent Legal Queries</h2>
+                        <div class="queries-list">
+                            <div class="query-item">
+                                <div class="query-header">
+                                    <h4>Cyber Harassment Case</h4>
+                                    <span class="query-date">21 Feb 2026</span>
+                                </div>
+                                <p>Ongoing harassment on social media platforms</p>
+                                <div class="query-footer">
+                                    <span class="status-badge status-active">Active</span>
+                                    <button class="view-btn" onclick="switchDashboardTab('query')">View Details</button>
+                                </div>
+                            </div>
+                            <div class="query-item">
+                                <div class="query-header">
+                                    <h4>Property Dispute</h4>
+                                    <span class="query-date">19 Feb 2026</span>
+                                </div>
+                                <p>Land ownership dispute with neighbor</p>
+                                <div class="query-footer">
+                                    <span class="status-badge status-pending">Pending</span>
+                                    <button class="view-btn" onclick="switchDashboardTab('query')">View Details</button>
+                                </div>
+                            </div>
+                            <div class="query-item">
+                                <div class="query-header">
+                                    <h4>Employment Dispute</h4>
+                                    <span class="query-date">15 Feb 2026</span>
+                                </div>
+                                <p>Unfair termination from workplace</p>
+                                <div class="query-footer">
+                                    <span class="status-badge status-resolved">Resolved</span>
+                                    <button class="view-btn" onclick="switchDashboardTab('query')">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Query Tab -->
+                <div id="query-tab" class="dashboard-tab">
+                    <div class="query-section">
+                        <h2>Describe Your Legal Problem</h2>
+                        <form onsubmit="analyzeQuery(event)">
+                            <div class="form-group">
+                                <label>Briefly describe your legal situation</label>
+                                <textarea class="query-input" placeholder="Example: I'm facing online harassment on social media with false accusations..." rows="6"></textarea>
+                            </div>
+
+                            <div class="query-options">
+                                <button type="button" class="btn btn-secondary voice-btn" onclick="startVoiceInput()">
+                                    🎤 Voice Input
+                                </button>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full analyze-btn">
+                                <span class="analyze-text">Analyze with AI</span>
+                                <span class="loading-spinner" style="display:none;">⏳</span>
+                            </button>
+                        </form>
+
+                        <div id="ai-response" class="ai-response" style="display:none;">
+                            <div class="response-header">
+                                <h3>AI Analysis Results</h3>
+                                <button class="close-btn" onclick="closeAiResponse()">×</button>
+                            </div>
+                            <div class="response-content">
+                                <div class="result-item">
+                                    <h4>Case Type</h4>
+                                    <p id="case-type">Cyber Harassment</p>
+                                </div>
+                                <div class="result-item">
+                                    <h4>Relevant Legal Section</h4>
+                                    <p id="legal-section">IPC Section 354D - Stalking</p>
+                                </div>
+                                <div class="result-item">
+                                    <h4>Suggested Evidence</h4>
+                                    <div id="evidence-list" class="evidence-list">
+                                        <div class="evidence-item">
+                                            <input type="checkbox">
+                                            <span>Screenshots of harassment messages</span>
+                                        </div>
+                                        <div class="evidence-item">
+                                            <input type="checkbox">
+                                            <span>Chat logs and conversation history</span>
+                                        </div>
+                                        <div class="evidence-item">
+                                            <input type="checkbox">
+                                            <span>Harasser's profile URLs and handles</span>
+                                        </div>
+                                        <div class="evidence-item">
+                                            <input type="checkbox">
+                                            <span>Timestamps of incidents</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="result-item">
+                                    <h4>Next Steps</h4>
+                                    <ol>
+                                        <li>File FIR at nearest police station</li>
+                                        <li>Gather and organize all evidence</li>
+                                        <li>Report to social media platform</li>
+                                        <li>Seek legal counsel for case representation</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            <div class="response-footer">
+                                <button class="btn btn-primary" onclick="switchDashboardTab('tracker')">Go to Case Tracker</button>
+                                <button class="btn btn-secondary" onclick="switchDashboardTab('reports')">View Evidence Guide</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evidence Recommendation Section -->
+                    <div class="evidence-section">
+                        <h2>Evidence Recommendation Guide</h2>
+                        <div class="evidence-categories">
+                            <div class="evidence-card">
+                                <h4>🔞 Cybercrime</h4>
+                                <ul>
+                                    <li>Screenshots of harassment</li>
+                                    <li>Email records</li>
+                                    <li>URL/Profile links</li>
+                                    <li>Chat logs</li>
+                                    <li>IP address logs</li>
+                                </ul>
+                            </div>
+                            <div class="evidence-card">
+                                <h4>🚗 Road Accident</h4>
+                                <ul>
+                                    <li>Medical reports</li>
+                                    <li>Accident photos</li>
+                                    <li>FIR copy</li>
+                                    <li>Witness statements</li>
+                                    <li>Insurance documents</li>
+                                </ul>
+                            </div>
+                            <div class="evidence-card">
+                                <h4>🏠 Property Dispute</h4>
+                                <ul>
+                                    <li>Property agreement</li>
+                                    <li>ID proof documents</li>
+                                    <li>Land registry documents</li>
+                                    <li>Survey reports</li>
+                                    <li>Payment receipts</li>
+                                </ul>
+                            </div>
+                            <div class="evidence-card">
+                                <h4>💼 Employment Issue</h4>
+                                <ul>
+                                    <li>Employment contract</li>
+                                    <li>Termination letter</li>
+                                    <li>Email communications</li>
+                                    <li>Performance reviews</li>
+                                    <li>Witness statements</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Tracker Tab -->
+                <div id="tracker-tab" class="dashboard-tab">
+                    <h2>Case Progress Tracker</h2>
+                    <div class="case-tracker">
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>FIR Filed</h4>
+                                    <p>Case registered with local police</p>
+                                    <span class="timeline-date">21 Feb 2026</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>Investigation</h4>
+                                    <p>Police investigation in progress</p>
+                                    <span class="timeline-date">22-23 Feb 2026</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item current">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>Charge Sheet</h4>
+                                    <p>Evidence compiled and charge sheet prepared</p>
+                                    <span class="timeline-date">Ongoing</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>Trial</h4>
+                                    <p>Court proceedings and case hearing</p>
+                                    <span class="timeline-date">Upcoming</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <h4>Judgment</h4>
+                                    <p>Final court decision and verdict</p>
+                                    <span class="timeline-date">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-details">
+                        <h3>Case Overview</h3>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <label>Case Number</label>
+                                <p>FIR/2026/0421</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Police Station</label>
+                                <p>Cyber Crime Cell, City Center</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Case Status</label>
+                                <p class="status-badge status-active">Investigation Phase</p>
+                            </div>
+                            <div class="detail-item">
+                                <label>Filed Date</label>
+                                <p>21 Feb 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Tab -->
+                <div id="reports-tab" class="dashboard-tab">
+                    <h2>Legal Reports</h2>
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <div class="report-header">
+                                <h4>Online Harassment</h4>
+                                <span class="report-date">21 Feb 2026</span>
+                            </div>
+                            <p class="report-case">Case: Cyber Harassment</p>
+                            <p class="report-status">Status: <span class="status-badge status-active">Guidance Generated</span></p>
+                            <div class="report-content">
+                                <strong>Relevant Sections:</strong>
+                                <ul>
+                                    <li>IPC Section 354D - Stalking</li>
+                                    <li>IT Act 2000 Section 66A - Obscene Messages</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-secondary btn-full" onclick="downloadReport('Online Harassment')">
+                                📥 Download PDF
+                            </button>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-header">
+                                <h4>Property Dispute Analysis</h4>
+                                <span class="report-date">19 Feb 2026</span>
+                            </div>
+                            <p class="report-case">Case: Property Dispute</p>
+                            <p class="report-status">Status: <span class="status-badge status-pending">In Progress</span></p>
+                            <div class="report-content">
+                                <strong>Relevant Sections:</strong>
+                                <ul>
+                                    <li>Land Revenue Act</li>
+                                    <li>Property Registration Act</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-secondary btn-full" onclick="downloadReport('Property Dispute Analysis')">
+                                📥 Download PDF
+                            </button>
+                        </div>
+
+                        <div class="report-card">
+                            <div class="report-header">
+                                <h4>Employment Dispute Report</h4>
+                                <span class="report-date">15 Feb 2026</span>
+                            </div>
+                            <p class="report-case">Case: Unfair Termination</p>
+                            <p class="report-status">Status: <span class="status-badge status-resolved">Resolved</span></p>
+                            <div class="report-content">
+                                <strong>Relevant Sections:</strong>
+                                <ul>
+                                    <li>Labour Code, 2023 - Termination Provisions</li>
+                                    <li>Industrial Disputes Act</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-secondary btn-full" onclick="downloadReport('Employment Dispute Report')">
+                                📥 Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="notifications-tab" class="dashboard-tab">
+                    <h2>Notifications</h2>
+                    <div class="notifications-list">
+                        <div class="notification-item unread">
+                            <div class="notification-icon">📅</div>
+                            <div class="notification-content">
+                                <h4>Hearing Scheduled</h4>
+                                <p>Your case hearing is scheduled tomorrow at 10:00 AM</p>
+                                <span class="notification-time">2 hours ago</span>
+                            </div>
+                            <button class="close-notification" onclick="this.parentElement.remove()">×</button>
+                        </div>
+
+                        <div class="notification-item unread">
+                            <div class="notification-icon">📝</div>
+                            <div class="notification-content">
+                                <h4>Document Upload Required</h4>
+                                <p>Please upload additional medical reports for your case</p>
+                                <span class="notification-time">5 hours ago</span>
+                            </div>
+                            <button class="close-notification" onclick="this.parentElement.remove()">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon">🔄</div>
+                            <div class="notification-content">
+                                <h4>Case Status Updated</h4>
+                                <p>Your case has moved to charge sheet preparation phase</p>
+                                <span class="notification-time">1 day ago</span>
+                            </div>
+                            <button class="close-notification" onclick="this.parentElement.remove()">×</button>
+                        </div>
+
+                        <div class="notification-item">
+                            <div class="notification-icon">✅</div>
+                            <div class="notification-content">
+                                <h4>Evidence Received</h4>
+                                <p>All submitted evidence has been reviewed and accepted</p>
+                                <span class="notification-time">3 days ago</span>
+                            </div>
+                            <button class="close-notification" onclick="this.parentElement.remove()">×</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings-tab" class="dashboard-tab">
+                    <h2>Settings</h2>
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3>Account Settings</h3>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Full Name</label>
+                                    <p>John Doe</p>
+                                </div>
+                                <button class="btn btn-secondary">Edit</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Email</label>
+                                    <p>john.doe@example.com</p>
+                                </div>
+                                <button class="btn btn-secondary">Edit</button>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Phone</label>
+                                    <p>+91 98765 43210</p>
+                                </div>
+                                <button class="btn btn-secondary">Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Notification Preferences</h3>
+                            <div class="toggle-item">
+                                <label>Email Notifications</label>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-item">
+                                <label>SMS Alerts</label>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-item">
+                                <label>Case Update Notifications</label>
+                                <label class="toggle">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Privacy & Security</h3>
+                            <button class="btn btn-secondary btn-full">Change Password</button>
+                            <button class="btn btn-secondary btn-full">Two-Factor Authentication</button>
+                        </div>
+
+                        <div class="settings-section danger-zone">
+                            <h3>Danger Zone</h3>
+                            <button class="btn btn-danger btn-full" onclick="deleteAccount()">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Floating Chat Assistant (Optional) -->
+    <button class="floating-chat-btn" onclick="openFloatingChat()">
+        💬
+    </button>
+
+    <!-- Floating Chat Modal -->
+    <div id="floating-chat" class="floating-chat">
+        <div class="floating-chat-header">
+            <h4>Justice Bot Assistant</h4>
+            <button onclick="closeFloatingChat()">×</button>
+        </div>
+        <div class="floating-chat-content">
+            <div class="chat-message bot-message">
+                <p>Hello! I'm your Justice Bot assistant. How can I help you today?</p>
+            </div>
+        </div>
+        <div class="floating-chat-input">
+            <input type="text" placeholder="Ask me anything...">
+            <button>Send</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
